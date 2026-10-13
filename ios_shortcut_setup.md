@@ -1,126 +1,217 @@
-# 📱 iOS/macOS Shortcuts - 1-Click Send to Atlas from ANY App
+# iOS Shortcut Setup for Atlas Gmail Integration
 
-## ✅ CONFIRMED WORKING - Atlas webhook endpoint tested and operational!
+Setup iOS shortcuts to automatically send content to your Atlas knowledge base via Gmail.
 
-## What This Gives You:
-- ✅ **1-click from ANY iOS/macOS app** (Safari, Twitter, News, Mail, etc.)
-- ✅ **Share Sheet integration** - appears in every share menu
-- ✅ **Extracts URLs automatically** from shared content
-- ✅ **Works with text, links, web pages, PDFs**
-- ✅ **Built into iOS/macOS** - no extra apps needed
-- ✅ **iCloud sync** - create once, works everywhere
+## 🍎 Atlas Bookmark Shortcut
 
-## 🚀 STEP-BY-STEP SETUP:
+### Method 1: Simple Share Shortcut
 
-### Step 1: Create the iOS Shortcut
-1. **Open Shortcuts app** (built into iOS)
+1. **Open Shortcuts App**
 2. **Tap "+" to create new shortcut**
-3. **Add these 4 actions in exact order:**
+3. **Add Actions:**
 
-#### ① "Receive from Share Sheet"
-- **Accept Types:** URLs, Text, Safari Web Pages
-- **✅ Use with Share Sheet: ON**
+   **Share Intent** (Automatically added)
+   ↓
+   **Send Email**
+   - Recipients: `khamel83+atlas@gmail.com`
+   - Subject: `Atlas Bookmark: {Input from Share}`
+   - Body: `{Input from Share}`
 
-#### ② "Get URLs from Input"
-- **Input:** "Shortcut Input" (from previous action)
-- This automatically extracts URLs from shared content
+4. **Name**: "Atlas Bookmark"
+5. **Save**
 
-#### ③ "Get Contents of Web API"
-**CRITICAL SETTINGS:**
-- **URL:** `https://atlas.khamel.com/email-webhook`
-- **Method:** POST
-- **Headers:** Add header `Content-Type` = `application/json`
-- **Request Body (JSON):**
-```json
-{
-  "url": "URLs",
-  "title": "Shared from iOS",
-  "source": "ios_shortcut"
-}
-```
-**Note:** In the "url" field, tap the magic variable and select "URLs" from step 2
+### Method 2: Advanced Shortcut with Options
 
-#### ④ "Show Notification"
-- **Title:** "Sent to Atlas ✅"
-- **Body:** "URL successfully stored in Atlas"
+1. **Create new shortcut**
+2. **Add Actions:**
 
-### Step 2: Configure Shortcut Settings
-- **Name:** "Send to Atlas"
-- **Icon:** Choose bookmark (📑) or link (🔗) icon
-- **Color:** Blue or green
-- **✅ Use with Share Sheet: ENABLED**
-- **✅ Show in Share Sheet: ENABLED**
+   **Share Intent** (Automatically added)
+   ↓
+   **Ask for Input** (Type: Text, Prompt: "Add any notes:")
+   ↓
+   **Text**
+   ```
+   Atlas Bookmark: {ShortcutInput}
 
-### Step 3: Test the Shortcut
-1. **Go to any website** in Safari (try https://example.com)
-2. **Tap Share button** (square with arrow up)
-3. **Scroll and find "Send to Atlas"**
-4. **Tap it** - should see "Sent to Atlas ✅" notification
-5. **Verify:** Check your Atlas system for the stored URL
+   Notes: {ProvidedInput}
 
-## 🖥️ macOS Setup (Automatic via iCloud):
+   Sent from iOS Shortcut
+   ```
+   ↓
+   **Send Email**
+   - Recipients: `khamel83+atlas@gmail.com`
+   - Subject: `Atlas Bookmark`
+   - Body: {Text output}
 
-### Step 4: Sync to Mac
-1. **Wait 2-3 minutes** for iCloud sync
-2. **Open Shortcuts app** on Mac
-3. **Find "Send to Atlas"** shortcut (should appear automatically)
-4. **Right-click shortcut** → "Add to Dock" (optional)
+3. **Name**: "Atlas with Notes"
+4. **Save**
 
-### Step 5: Enable as macOS Service
-1. **Right-click the shortcut** in Shortcuts app
-2. **Select "Use as Quick Action"**
-3. **Choose "Services Menu and Quick Actions"**
-4. Now appears in **right-click context menus** across macOS!
+## 📰 Newsletter Bookmark Shortcut
 
-### Step 6: Test on Mac
-1. **Safari:** Navigate to website → Share button → "Send to Atlas"
-2. **Any app:** Right-click on URL → Services → "Send to Atlas"
-3. **Chrome/Firefox:** Highlight URL → right-click → Services → "Send to Atlas"
+For newsletters and articles you want to save with "Newsletter" label:
 
-## 🎯 Final Result:
+1. **Create new shortcut**
+2. **Add Actions:**
 
-**iOS (iPhone/iPad):**
-1. Share button in ANY app
-2. Tap "Send to Atlas"
-3. Done! ✅
+   **Share Intent** (Automatically added)
+   ↓
+   **Send Email**
+   - Recipients: `khamel83+atlas@gmail.com`
+   - Subject: `Newsletter: {Title from Share}`
+   - Body: `{URL from Share}`
 
-**macOS:**
-1. Share button OR right-click on URLs
-2. Select "Send to Atlas"
-3. Done! ✅
+3. **Name**: "Save Newsletter"
+4. **Save**
 
-## 🔧 Advanced Features:
+## 🔧 Gmail Filter Setup
 
-### Handle Multiple URLs
-The shortcut automatically processes multiple URLs if you share text containing several links.
+### Create Filters in Gmail Web:
 
-### Error Handling
-If Atlas is down, you'll get a notification with the error instead of silent failure.
+**Filter 1: Atlas Shortcuts**
+- From: (your iOS device email)
+- To: `khamel83+atlas@gmail.com`
+- Subject contains: "Atlas Bookmark"
+- **Action**: Apply label "Atlas", Mark as read, Skip inbox
 
-### Batch Processing
-Share text files, emails, or documents with multiple URLs - all get extracted and sent.
+**Filter 2: Newsletters**
+- From: (newsletter sources)
+- To: `khamel83+atlas@gmail.com`
+- Subject contains: "Newsletter"
+- **Action**: Apply label "Newsletter"
 
-## 🚨 Troubleshooting:
+## 🚀 Usage Examples
 
-### "Send to Atlas" doesn't appear in Share Sheet
-- Go to Shortcuts app → Find your shortcut → Settings → Enable "Use with Share Sheet"
+### Saving a URL:
+1. In Safari, find article to save
+2. Tap Share → "Atlas Bookmark"
+3. Email automatically sent
+4. Content appears in Atlas within 5 seconds
 
-### Getting "Network Error"
-- Check internet connection
-- Verify Atlas webhook is running: `ps aux | grep webhook`
+### Saving with Notes:
+1. Find content to save
+2. Tap Share → "Atlas with Notes"
+3. Add your thoughts/notes
+4. Save to Atlas with context
 
-### macOS Service not working
-- System Preferences → Extensions → Sharing → Enable "Send to Atlas"
+### Saving Newsletter:
+1. In email app or newsletter
+2. Tap Share → "Save Newsletter"
+3. Automatically labeled as newsletter
+4. Processed by Atlas
 
-### Shortcut not syncing to Mac
-- Check iCloud settings: Settings → [Your Name] → iCloud → Shortcuts (ON)
-- Force sync: Open Shortcuts app on both devices
+## 📱 Shortcut Sharing
 
-## 📊 Success Metrics:
-- **2 taps maximum** from any app to Atlas
-- **Works across 100% of iOS/macOS apps** with share functionality
-- **0 additional apps needed** - uses built-in iOS/macOS features
-- **iCloud sync ensures consistency** across all your devices
+### Export Shortcuts:
+1. In Shortcuts app, find your shortcut
+2. Tap "..." (more options)
+3. Tap "Share"
+4. Send to yourself or others
 
-**Total setup time: 5-10 minutes**
-**Total usage time: 2 seconds per URL**
+### Import Shortcuts:
+1. Receive shortcut link
+2. Tap to open in Shortcuts app
+3. Tap "Add Shortcut"
+
+## 🔍 Testing Your Setup
+
+### Test Basic Functionality:
+1. Create a simple text note
+2. Share using "Atlas Bookmark"
+3. Check Gmail: email should arrive with "Atlas" label
+4. Check Atlas: content should appear within 5 seconds
+
+### Test URL Processing:
+1. Share a webpage using shortcut
+2. Verify URL is extracted and stored correctly
+3. Check Atlas for new content with proper URL
+
+### Test Attachment Support:
+1. Email a PDF/document to `khamel83+atlas@gmail.com`
+2. Check Atlas for attachment download
+3. Verify document is stored in `data/documents/`
+
+## ⚡ Pro Tips
+
+### Multiple Shortcuts:
+- **"Quick Atlas"**: Basic URL saving
+- **"Atlas with Thoughts"**: Add your analysis
+- **"Research Atlas"**: Save with research notes
+- **"Newsletter Atlas"**: Categorize as newsletter
+
+### Keyboard Integration:
+1. Settings → General → Keyboard → Text Replacement
+2. Add shortcut: `atlas` → `khamel83+atlas@gmail.com`
+3. Use in any app for quick email addressing
+
+### Siri Integration:
+1. Add to shortcuts: "Hey Siri, Atlas bookmark this"
+2. Voice activate your bookmarking workflow
+
+### Widget Support:
+1. Add shortcuts widget to home screen
+2. One-tap access to Atlas shortcuts
+
+## 🐛 Troubleshooting
+
+### Shortcut Not Working:
+- Check recipient email address
+- Verify internet connection
+- Ensure Gmail account is added to iOS Mail
+
+### Content Not Appearing in Atlas:
+- Check Gmail filters are applied correctly
+- Verify Atlas Gmail integration is running
+- Check Atlas logs for processing errors
+
+### Labels Not Applied:
+- Manually create "Atlas" and "Newsletter" labels in Gmail
+- Test filter conditions with test emails
+- Check filter precedence in Gmail settings
+
+## 📊 Monitoring Your Workflow
+
+### Track Incoming Content:
+- Visit `http://localhost:7444/gmail/stats`
+- See real-time statistics for Gmail processing
+- Monitor both Atlas and Newsletter content
+
+### Atlas Search:
+- Search `content_type:gmail_atlas` for shortcut content
+- Search `content_type:gmail_newsletter` for newsletters
+- Use Atlas web interface for browsing
+
+## 🎯 Best Practices
+
+### Email Subject Lines:
+- Use consistent prefixes: "Atlas:", "Newsletter:"
+- Include source information for context
+- Keep subjects descriptive but concise
+
+### Content Organization:
+- Use different shortcuts for different content types
+- Add tags and notes for better searchability
+- Regular review and cleanup of imported content
+
+### Privacy Considerations:
+- Be mindful of sensitive content shared via email
+- Use secure connections for Atlas API
+- Regular backup of Atlas database
+
+## 🔗 Quick Reference
+
+### Email Addresses:
+- **General Atlas**: `khamel83+atlas@gmail.com` → "Atlas" label
+- **Newsletters**: Auto-labeled based on content/filters
+
+### Atlas Endpoints:
+- **Status**: `GET /gmail/auth/status`
+- **Stats**: `GET /gmail/stats`
+- **API Docs**: `http://localhost:7444/docs`
+
+### Content Types:
+- `gmail_atlas`: From iOS shortcuts and manual emails
+- `gmail_newsletter`: From newsletter subscriptions
+
+---
+
+Your iOS shortcuts are now integrated with Atlas for seamless knowledge building!
